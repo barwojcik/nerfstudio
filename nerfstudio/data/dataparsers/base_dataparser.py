@@ -127,6 +127,8 @@ class DataParser:
 
     Args:
         config: datasetparser config containing all information needed to instantiate dataset
+        includes_time: Does the dataset include time information in the camera poses.
+            Defaults to False.
 
     Attributes:
         config: datasetparser config containing all information needed to instantiate dataset
@@ -135,10 +137,6 @@ class DataParser:
 
     config: DataParserConfig
     includes_time: bool = False
-
-    def __init__(self, config: DataParserConfig):
-        super().__init__()
-        self.config = config
 
     @abstractmethod
     def _generate_dataparser_outputs(self, split: str = "train", **kwargs: Optional[Dict]) -> DataparserOutputs:
